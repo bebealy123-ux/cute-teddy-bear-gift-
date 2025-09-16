@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cute Teddy Gift</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fce4f3; /* soft pink background */
+      font-family: Arial, sans-serif;
+    }
+
+    .teddy-container {
+      position: relative;
+      width: 200px;
+      height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Floating teddy */
+    .float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Waving arm */
+    .wave {
+      transform-origin: top left;
+      animation: wave 1.2s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(10deg); }
+      50% { transform: rotate(-20deg); }
+    }
+
+    /* Pulsing heart */
+    .pulse {
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.95); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: sparkle 2s infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { transform: translateY(-10px) scale(1.5); opacity: 0.4; }
+    }
+
+    /* Cute text */
+    .cute-text {
+      margin-top: 15px;
+      color: #e75480;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      animation: textPop 1.5s ease-in-out infinite;
+    }
+
+    @keyframes textPop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="teddy-container">
+    <div class="float" style="position: relative; width: 200px; height: 250px;">
+      <!-- Teddy SVG -->
+      <svg viewBox="0 0 200 200" width="100%" height="100%">
+        <!-- Head -->
+        <circle cx="100" cy="70" r="50" fill="#E8BFBF" />
+        <!-- Ears -->
+        <circle cx="45" cy="40" r="20" fill="#F6D6D9"/>
+        <circle cx="155" cy="40" r="20" fill="#F6D6D9"/>
+        <!-- Eyes -->
+        <circle cx="85" cy="70" r="5" fill="#3B2F2F"/>
+        <circle cx="115" cy="70" r="5" fill="#3B2F2F"/>
+        <!-- Smile -->
+        <path d="M85 90 Q100 105 115 90" stroke="#3B2F2F" stroke-width="3" fill="transparent" stroke-linecap="round"/>
+        <!-- Body -->
+        <ellipse cx="100" cy="145" rx="55" ry="40" fill="#E8BFBF"/>
+        <!-- Left Arm -->
+        <path d="M55 125 q-18 8 -6 28 q20 8 26 -6" fill="#E8BFBF"/>
+        <!-- Right Arm waving -->
+        <g class="wave" transform="translate(138,108)">
+          <path d="M0 0 q20 6 18 24 q-6 10 -22 6 q-8 -18 4 -30" fill="#E8BFBF"/>
+        </g>
+        <!-- Heart floating above -->
+        <g class="pulse" transform="translate(70,50)">
+          <path d="M25 5 C25 -5 10 -5 10 5 C10 15 25 22 25 30 C25 22 40 15 40 5 C40 -5 25 -5 25 5 Z" fill="#FFB6D5"/>
+        </g>
+      </svg>
+
+      <!-- Sparkles -->
+      <div class="sparkle" style="top:10px; left:20px;"></div>
+      <div class="sparkle" style="top:50px; left:160px;"></div>
+      <div class="sparkle" style="top:120px; left:60px;"></div>
+      <div class="sparkle" style="top:160px; left:140px;"></div>
+    </div>
+
+    <!-- Cute text below teddy -->
+    <div class="cute-text">A tiny hug just for you 💖</div>
+  </div>
+</body>
+</html>
